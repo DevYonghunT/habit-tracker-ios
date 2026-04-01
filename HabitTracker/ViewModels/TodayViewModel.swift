@@ -22,9 +22,6 @@ final class TodayViewModel {
     /// 편집 중인 습관 (nil이면 신규 추가)
     var editingHabit: Habit?
 
-    /// 프리미엄 업그레이드 안내 표시 여부
-    var showingPremiumAlert: Bool = false
-
     /// 에러 메시지
     var errorMessage: String?
 
@@ -62,16 +59,6 @@ final class TodayViewModel {
         } catch {
             errorMessage = "삭제 실패: \(error.localizedDescription)"
         }
-    }
-
-    /// 습관 추가 가능 여부 확인
-    /// - Parameters:
-    ///   - currentCount: 현재 습관 개수
-    ///   - isPremium: 프리미엄 여부
-    /// - Returns: 추가 가능 여부
-    func canAddHabit(currentCount: Int, isPremium: Bool) -> Bool {
-        if isPremium { return true }
-        return currentCount < AppConstants.freeHabitLimit
     }
 
     /// 오늘 달성률 계산

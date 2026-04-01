@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// 설정 탭 - 프리미엄 구독, 알림, 정보
+/// 설정 탭 - 알림, 캘린더, 정보
 struct SettingsView: View {
     @State private var viewModel = SettingsViewModel()
     @EnvironmentObject private var notificationService: NotificationService
@@ -18,9 +18,6 @@ struct SettingsView: View {
                 AppColor.background.ignoresSafeArea()
 
                 List {
-                    // 프리미엄 섹션
-                    premiumSection
-
                     // 알림 섹션
                     notificationSection
 
@@ -33,44 +30,6 @@ struct SettingsView: View {
                 .scrollContentBackground(.hidden)
             }
             .navigationTitle("설정")
-        }
-        .sheet(isPresented: $viewModel.showingPremiumSheet) {
-            PremiumView(premiumService: viewModel.premiumService)
-        }
-    }
-
-    /// 프리미엄 섹션
-    private var premiumSection: some View {
-        Section {
-            Button {
-                viewModel.showingPremiumSheet = true
-            } label: {
-                HStack {
-                    Image(systemName: "crown.fill")
-                        .foregroundStyle(AppColor.coral)
-
-                    VStack(alignment: .leading) {
-                        Text(viewModel.premiumService.premiumStatus.isActive ? "프리미엄 활성" : "프리미엄으로 업그레이드")
-                            .foregroundStyle(AppColor.textPrimary)
-
-                        Text(viewModel.premiumService.premiumStatus.isActive
-                             ? "모든 기능을 사용 중입니다"
-                             : "무제한 습관, 상세 통계, 커스텀 카테고리")
-                            .font(.caption)
-                            .foregroundStyle(AppColor.textSecondary)
-                    }
-
-                    Spacer()
-
-                    if !viewModel.premiumService.premiumStatus.isActive {
-                        Text(AppConstants.premiumMonthlyPrice + "/월")
-                            .font(.caption)
-                            .foregroundStyle(AppColor.teal)
-                    }
-                }
-            }
-        } header: {
-            Text("구독")
         }
     }
 

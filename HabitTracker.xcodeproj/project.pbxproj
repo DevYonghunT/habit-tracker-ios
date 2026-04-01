@@ -33,10 +33,18 @@
 		T1A003 /* DateExtensionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = T1F003; };
 		T1A004 /* StatisticsViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = T1F004; };
 		PP0001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = PP0002; };
+		UIHT001 /* ScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = UIHT002; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
 		T1P001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A50000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A40000000;
+			remoteInfo = HabitTracker;
+		};
+		UIHT014 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = A50000000 /* Project object */;
 			proxyType = 1;
@@ -74,6 +82,8 @@
 		T1F004 /* StatisticsViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsViewModelTests.swift; sourceTree = "<group>"; };
 		PP0002 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		T1R001 /* HabitTrackerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HabitTrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		UIHT002 /* ScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTests.swift; sourceTree = "<group>"; };
+		UIHT003 /* HabitTrackerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HabitTrackerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -91,6 +101,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		UIHT012 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -100,6 +117,7 @@
 				A30001000 /* HabitTracker */,
 				T1G001 /* HabitTrackerTests */,
 				A30099000 /* Products */,
+				UIHT004 /* HabitTrackerUITests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -108,6 +126,7 @@
 			children = (
 				A10000000 /* HabitTracker.app */,
 				T1R001 /* HabitTrackerTests.xctest */,
+				UIHT003 /* HabitTrackerUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -248,6 +267,14 @@
 			path = HabitTrackerTests;
 			sourceTree = "<group>";
 		};
+		UIHT004 /* HabitTrackerUITests */ = {
+			isa = PBXGroup;
+			children = (
+				UIHT002 /* ScreenshotTests.swift */,
+			);
+			path = HabitTrackerUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -285,6 +312,23 @@
 			productReference = T1R001 /* HabitTrackerTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		UIHT010 /* HabitTrackerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = UIHT020;
+			buildPhases = (
+				UIHT011 /* Sources */,
+				UIHT012 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				UIHT013 /* PBXTargetDependency */,
+			);
+			name = HabitTrackerUITests;
+			productName = HabitTrackerUITests;
+			productReference = UIHT003 /* HabitTrackerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -320,6 +364,7 @@
 			targets = (
 				A40000000 /* HabitTracker */,
 				T1N001 /* HabitTrackerTests */,
+				UIHT010 /* HabitTrackerUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -375,6 +420,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		UIHT011 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				UIHT001 /* ScreenshotTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -382,6 +435,11 @@
 			isa = PBXTargetDependency;
 			target = A40000000 /* HabitTracker */;
 			targetProxy = T1P001 /* PBXContainerItemProxy */;
+		};
+		UIHT013 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A40000000 /* HabitTracker */;
+			targetProxy = UIHT014 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -605,6 +663,42 @@
 			};
 			name = Release;
 		};
+		UIHT021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.entangle.habittracker.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = HabitTracker;
+			};
+			name = Debug;
+		};
+		UIHT022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.entangle.habittracker.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = HabitTracker;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -631,6 +725,15 @@
 			buildConfigurations = (
 				T1BC01 /* Debug */,
 				T1BC02 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		UIHT020 /* Build configuration list for PBXNativeTarget "HabitTrackerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				UIHT021 /* Debug */,
+				UIHT022 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

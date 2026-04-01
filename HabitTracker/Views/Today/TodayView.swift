@@ -13,9 +13,6 @@ struct TodayView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Habit.sortOrder) private var habits: [Habit]
     @State private var viewModel = TodayViewModel()
-    /// 공유 PremiumService 인스턴스 사용 (앱 전체에서 단일 인스턴스)
-    @ObservedObject private var premiumService = PremiumService.shared
-
     var body: some View {
         NavigationStack {
             todayContent
@@ -23,11 +20,6 @@ struct TodayView: View {
                 .toolbar { addButton }
                 .sheet(isPresented: $viewModel.showingAddSheet) {
                     AddEditHabitView(habit: viewModel.editingHabit)
-                }
-                .alert("프리미엄 필요", isPresented: $viewModel.showingPremiumAlert) {
-                    Button("확인", role: .cancel) { }
-                } message: {
-                    Text("무료 버전은 최대 \(AppConstants.freeHabitLimit)개의 습관만 추가할 수 있습니다. 프리미엄으로 업그레이드하세요!")
                 }
         }
     }
@@ -76,12 +68,8 @@ struct TodayView: View {
 
     /// 추가 버튼 탭 핸들러
     private func handleAddTap() {
-        if viewModel.canAddHabit(currentCount: habits.count, isPremium: premiumService.premiumStatus.isActive) {
-            viewModel.editingHabit = nil
-            viewModel.showingAddSheet = true
-        } else {
-            viewModel.showingPremiumAlert = true
-        }
+        viewModel.editingHabit = nil
+        viewModel.showingAddSheet = true
     }
 
     /// 달성률 헤더

@@ -9,15 +9,6 @@ import SwiftUI
 
 /// 앱 전역 상수
 enum AppConstants {
-    /// 무료 사용자 최대 습관 개수
-    static let freeHabitLimit: Int = 3
-
-    /// 프리미엄 월간 구독 가격
-    static let premiumMonthlyPrice: String = "$1.99"
-
-    /// 프리미엄 상품 ID
-    static let premiumProductID: String = "com.entangle.habittracker.premium.monthly"
-
     /// 앱 이름
     static let appName: String = "HabitTracker"
 }
